@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Hymn & Heart",
+    "slug": "hymn-and-heart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "hymnheart",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "description": "Christian Hymns Collection - Browse and search hymns in multiple languages",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hymnheart.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#1e3a5f"
+      },
+      "package": "com.hymnheart.app",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1e3a5f"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
