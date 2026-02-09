@@ -8,7 +8,7 @@ import {
   doc,
   onSnapshot,
   query,
-  Timestamp
+  setDoc
 } from 'firebase/firestore';
 import { db } from '../config/firebaseConfig';
 import { Song, Tag, LanguageFilter, ScriptType } from '../types';
@@ -177,7 +177,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           console.log('Adding songs to Firebase...');
           for (const song of mockSongs) {
             const { id, ...songData } = song;
-            await addDoc(collection(db, 'songs'), songData);
+            await setDoc(doc(db, 'songs', id), songData, { merge: true });
           }
           console.log(`✅ Added ${mockSongs.length} songs to Firebase`);
         } else {
@@ -188,7 +188,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           console.log('Adding tags to Firebase...');
           for (const tag of mockTags) {
             const { id, ...tagData } = tag;
-            await addDoc(collection(db, 'tags'), tagData);
+            await setDoc(doc(db, 'tags', id), tagData, { merge: true });
           }
           console.log(`✅ Added ${mockTags.length} tags to Firebase`);
         } else {

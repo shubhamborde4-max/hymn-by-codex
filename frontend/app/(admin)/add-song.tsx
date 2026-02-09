@@ -30,7 +30,7 @@ export default function AddSongScreen() {
     song_language: 'English' as 'English' | 'Hindi' | 'Marathi',
   });
 
-  const handleSaveFromNotes = () => {
+  const handleSaveFromNotes = async () => {
     if (!notesContent.trim()) {
       Alert.alert('Error', 'Please enter some content');
       return;
@@ -51,20 +51,25 @@ export default function AddSongScreen() {
       ...lyricsLines.toLowerCase().split(' ').slice(0, 20),
     ].filter((k) => k.length > 2);
 
-    addSong({
-      title_primary: titleLine,
-      title_english: titleLine,
-      lyrics_english: lyricsLines,
-      song_language: 'English',
-      tags: [],
-      search_keywords: keywords,
-    });
+    try {
+      await addSong({
+        title_primary: titleLine,
+        title_english: titleLine,
+        lyrics_english: lyricsLines,
+        song_language: 'English',
+        tags: [],
+        search_keywords: keywords,
+      });
 
-    setNotesContent('');
-    Alert.alert('Success', 'Song added successfully!');
+      setNotesContent('');
+      Alert.alert('Success', 'Song added successfully!');
+    } catch (error) {
+      console.error('Failed to add song:', error);
+      Alert.alert('Error', 'Failed to add song. Please try again.');
+    }
   };
 
-  const handleSaveFromStructured = () => {
+  const handleSaveFromStructured = async () => {
     if (!form.title_english.trim() && !form.title_devanagari.trim()) {
       Alert.alert('Error', 'Please enter at least one title');
       return;
@@ -75,26 +80,31 @@ export default function AddSongScreen() {
       ...form.lyrics_english.toLowerCase().split(' ').slice(0, 20),
     ].filter((k) => k.length > 2);
 
-    addSong({
-      title_primary: form.title_english || form.title_devanagari,
-      title_english: form.title_english,
-      title_devanagari: form.title_devanagari,
-      lyrics_english: form.lyrics_english,
-      lyrics_devanagari: form.lyrics_devanagari,
-      song_language: form.song_language,
-      tags: [],
-      search_keywords: keywords,
-    });
+    try {
+      await addSong({
+        title_primary: form.title_english || form.title_devanagari,
+        title_english: form.title_english,
+        title_devanagari: form.title_devanagari,
+        lyrics_english: form.lyrics_english,
+        lyrics_devanagari: form.lyrics_devanagari,
+        song_language: form.song_language,
+        tags: [],
+        search_keywords: keywords,
+      });
 
-    setForm({
-      title_english: '',
-      title_devanagari: '',
-      lyrics_english: '',
-      lyrics_devanagari: '',
-      song_language: 'English',
-    });
-    
-    Alert.alert('Success', 'Song added successfully!');
+      setForm({
+        title_english: '',
+        title_devanagari: '',
+        lyrics_english: '',
+        lyrics_devanagari: '',
+        song_language: 'English',
+      });
+      
+      Alert.alert('Success', 'Song added successfully!');
+    } catch (error) {
+      console.error('Failed to add song:', error);
+      Alert.alert('Error', 'Failed to add song. Please try again.');
+    }
   };
 
   return (

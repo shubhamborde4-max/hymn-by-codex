@@ -60,7 +60,9 @@ export default function HomeScreen() {
         song.title_devanagari?.toLowerCase().includes(query) ||
         song.lyrics_english?.toLowerCase().includes(query) ||
         song.lyrics_devanagari?.toLowerCase().includes(query) ||
-        song.search_keywords.some((keyword) => keyword.toLowerCase().includes(query))
+        (song.search_keywords ?? []).some((keyword) =>
+          keyword.toLowerCase().includes(query)
+        )
       );
     });
   }, [searchQuery, songs]);

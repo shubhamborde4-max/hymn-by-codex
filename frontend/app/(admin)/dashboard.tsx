@@ -34,9 +34,14 @@ export default function AdminDashboardScreen() {
         {
           text: 'Delete',
           style: 'destructive',
-          onPress: () => {
-            deleteSong(song.id);
-            Alert.alert('Success', 'Song deleted successfully');
+          onPress: async () => {
+            try {
+              await deleteSong(song.id);
+              Alert.alert('Success', 'Song deleted successfully');
+            } catch (error) {
+              console.error('Failed to delete song:', error);
+              Alert.alert('Error', 'Failed to delete song. Please try again.');
+            }
           },
         },
       ]
@@ -54,7 +59,7 @@ export default function AdminDashboardScreen() {
     });
   };
 
-  const handleSaveEdit = () => {
+  const handleSaveEdit = async () => {
     if (!editingSong) return;
 
     const keywords = [
@@ -62,18 +67,23 @@ export default function AdminDashboardScreen() {
       ...editForm.lyrics_english.toLowerCase().split(' ').slice(0, 10),
     ].filter((k) => k.length > 2);
 
-    updateSong(editingSong.id, {
-      title_english: editForm.title_english,
-      title_devanagari: editForm.title_devanagari,
-      title_primary: editForm.title_english || editForm.title_devanagari,
-      lyrics_english: editForm.lyrics_english,
-      lyrics_devanagari: editForm.lyrics_devanagari,
-      song_language: editForm.song_language,
-      search_keywords: keywords,
-    });
+    try {
+      await updateSong(editingSong.id, {
+        title_english: editForm.title_english,
+        title_devanagari: editForm.title_devanagari,
+        title_primary: editForm.title_english || editForm.title_devanagari,
+        lyrics_english: editForm.lyrics_english,
+        lyrics_devanagari: editForm.lyrics_devanagari,
+        song_language: editForm.song_language,
+        search_keywords: keywords,
+      });
 
-    setEditingSong(null);
-    Alert.alert('Success', 'Song updated successfully');
+      setEditingSong(null);
+      Alert.alert('Success', 'Song updated successfully');
+    } catch (error) {
+      console.error('Failed to update song:', error);
+      Alert.alert('Error', 'Failed to update song. Please try again.');
+    }
   };
 
   const renderSongItem = ({ item }: { item: Song }) => (

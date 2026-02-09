@@ -21,25 +21,30 @@ export default function AdminLoginScreen() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
       Alert.alert('Error', 'Please enter username and password');
       return;
     }
 
-    const success = login(username.trim(), password);
-    
-    if (success) {
-      Alert.alert('Success', 'Login successful!', [
-        {
-          text: 'OK',
-          onPress: () => {
-            router.replace('/(admin)/dashboard');
+    try {
+      const success = await login(username.trim(), password);
+      
+      if (success) {
+        Alert.alert('Success', 'Login successful!', [
+          {
+            text: 'OK',
+            onPress: () => {
+              router.replace('/(admin)/dashboard');
+            },
           },
-        },
-      ]);
-    } else {
-      Alert.alert('Error', 'Invalid username or password');
+        ]);
+      } else {
+        Alert.alert('Error', 'Invalid username or password');
+      }
+    } catch (error) {
+      console.error('Login failed:', error);
+      Alert.alert('Error', 'Login failed. Please try again.');
     }
   };
 
